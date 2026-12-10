@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The Lean rational division at index zero assigns the inner constant coefficient zero.",
+      "clause": "divisor-sum",
+      "conclusion": "The numerators of the two exponent formulas use the product of the specified divisor sums.",
+      "definitions": "Mathlib sigma 1 sums the first powers of the positive divisors, giving the usual sum of positive divisors.",
+      "dependencies": "ArithmeticFunction.sigma with exponent one supplies the two natural values, which are cast to the rationals.",
+      "hypotheses": "Both k and 2k are positive because the exponent sums start at k = 1.",
+      "nonvacuity": "For the first positive summation index the two divisor sums have values one and three.",
+      "quantifiers": "The two exponent series use the divisor sum at each positive summation index and twice that index.",
+      "scope_and_credit": "The COMMENTS section of Hanna’s A382124 identifies the divisor sum with A000203 and repeats it in the A382125 link description.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent has degree-zero coefficient zero, so its exponential has degree-zero coefficient one.",
+      "clause": "series-a382124",
+      "conclusion": "The resulting rational series is A382124 FORMULA (1), whose nth coefficient is a(n).",
+      "definitions": "The rational divisor-sum product is divided first by three and then by k, equal to division by 3k for positive k.",
+      "dependencies": "PowerSeries.exp, PowerSeries.subst, PowerSeries.mk and the rational divisor-sum product define this formal series.",
+      "hypotheses": "The inner series has constant coefficient zero, which permits formal exponential substitution.",
+      "nonvacuity": "At k = 1 the exponent coefficient is one, giving a nonzero positive-degree coefficient.",
+      "quantifiers": "The exponent coefficient is given for every positive k, which specifies the full formal series.",
+      "scope_and_credit": "The A formula comes from Hanna’s A382124 FORMULA (1), with its factor one third included in each summand.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent has degree-zero coefficient zero, so B has degree-zero coefficient one.",
+      "clause": "series-a382125",
+      "conclusion": "The resulting formal exponential is the ordinary generating function B(x) of A382125.",
+      "definitions": "At each positive k the divisor-sum product is divided by k in the rational coefficient field.",
+      "dependencies": "The definition uses Mathlib formal exponential substitution and the same divisor-sum function as A.",
+      "hypotheses": "The inner series has constant coefficient zero, which permits formal exponential substitution.",
+      "nonvacuity": "At k = 1 the exponent coefficient is three, giving a nonzero positive-degree coefficient.",
+      "quantifiers": "The exponent coefficient is given for every positive k, which specifies the full formal series.",
+      "scope_and_credit": "The pinned A382124 COMMENTS link title gives the A382125 formula, and the RELATED SERIES example identifies the same series as the cube of A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 both selected indices are zero. At n = 1 the selected indices are one and three.",
+      "clause": "coefficient-indexing",
+      "conclusion": "Lean requires coeff n of A to equal the cast of u and coeff (3 * n) of B to equal the cast of v.",
+      "definitions": "The notation [x^n] extracts the ordinary coefficient at degree n, which PowerSeries.coeff represents directly.",
+      "dependencies": "PowerSeries.coeff performs ordinary coefficient extraction and the coercions identify the integer witnesses with rational coefficients.",
+      "hypotheses": "The ordinary coefficients are taken from the rational series already defined, at index n and at index 3n respectively.",
+      "nonvacuity": "The definitions give a unique rational coefficient at each selected index, and the equalities require that both come from integers.",
+      "quantifiers": "Coefficient extraction applies to every natural index. The comparison uses the second series at three times that index.",
+      "scope_and_credit": "A382124 FORMULA defines a(n) by ordinary coefficient extraction and the final COMMENTS line specifies A382125 at 3n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two denominator indices vanish at zero, where total rational division yields zero. Exponentiating gives constant coefficient one.",
+      "clause": "domain-and-formal-substitution",
+      "conclusion": "The proposition covers every nonnegative integer and both Lean exponents have the assumed zero constant coefficient.",
+      "definitions": "Both exponents are rational formal power series with zero constant coefficient for substitution into the rational exponential.",
+      "dependencies": "PowerSeries.mk defines the coefficient functions on naturals and Mathlib rational division supplies their values at the zero index.",
+      "hypotheses": "The natural-number type enforces the sole conjectural index restriction, namely nonnegativity.",
+      "nonvacuity": "The index zero belongs to the Lean domain, and the same domain includes arbitrarily large indices.",
+      "quantifiers": "The outer binder covers all natural indices and the exponent coefficients are specified at every positive summation index.",
+      "scope_and_credit": "A382124 OFFSET and COMMENTS specify the inclusion of zero. Both generating-function formulas start in positive degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero both rational coefficients equal one, so the witnesses one and one satisfy the congruence.",
+      "clause": "integer-witnesses-and-congruence",
+      "conclusion": "A382124 at n is compared with A382125 at 3n, and the difference of the two integer witnesses is divisible by three.",
+      "definitions": "The rational coefficient equalities identify integer witnesses and u ≡ v [ZMOD 3] compares those witnesses modulo three.",
+      "dependencies": "The frozen statement uses integer casts to the rationals, ordinary power-series coefficients and Mathlib integer modular equality.",
+      "hypotheses": "Integrality is a proof obligation for both coefficients at every nonnegative index.",
+      "nonvacuity": "The coefficient identifications and congruence are simultaneously required at every natural index, with no antecedent.",
+      "quantifiers": "For every n : ℕ the existential quantifiers supply two integer witnesses that can depend on n.",
+      "scope_and_credit": "Paul D. Hanna receives credit for the conjecture from A382124 COMMENTS. TrureTuring receives credit for the proof of the positive proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "520541302b49887d22816325c6e64ac0324252c52345c3155da8baa32c7c2668",
+  "repository": "lean4human/L4H-20261210-100808-A8B6-HannaA382124DivisorSumExponentialModThree",
+  "reviewer_operation": "site-review-JYBz6TmKbu_acQXSpNtPqk4XgUujmvitCjRIzET6Qow",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A382124 contains one explicit conjecture in the last COMMENTS line. OFFSET, the A000203 divisor-sum description, FORMULA (1), the coefficient convention and the A382125 link title fix the domain and both sequences. The frozen target includes those definitions and supplies integer witnesses for the two coefficients together with their congruence. The reverse comparison quoted from A382125 is equivalent by symmetry. Its additional residue-one and residue-two claims concern distinct indices recorded in the companion item.",
+  "source_digest": "bda23d8283bc4cbe98f22074375767c8c435ae5ac5b77e2d3b7d5150c9709efc",
+  "target_id": "proposition"
+}
