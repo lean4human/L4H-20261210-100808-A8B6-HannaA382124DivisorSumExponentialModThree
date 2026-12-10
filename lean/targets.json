@@ -24,6 +24,30 @@
           "value": "第二个级数的形式对数是第一个级数的三倍。该猜想把 A382124 的每一项模 3 的余数与 A382125 中指标为其三倍的那一项联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "Both exponents have constant coefficient zero, so both exponential series have constant coefficient one. The index zero is included and gives the two integer witnesses one and one.",
+        "correspondence": {
+          "conclusion": "At each index the proposition supplies integer witnesses for a(n) and b(3n) and states that those integers are congruent modulo three.",
+          "correspondence": "The frozen coefficient equalities identify both rational coefficients with integer casts and then express the source comparison in the same order using integer modular equality at modulus three.",
+          "definitions": "A382124 FORMULA (1) gives the exponential with denominator 3k and the A382125 link title in COMMENTS gives the exponential with denominator k. Lean uses Mathlib sigma 1 and rational formal exponential substitution.",
+          "hypotheses": "The only index restriction is nonnegativity, represented by n : ℕ. The exponent series start in positive degree, with degree zero represented by total rational division at zero.",
+          "reviewer": "site-review-JYBz6TmKbu_acQXSpNtPqk4XgUujmvitCjRIzET6Qow",
+          "scope": "The first conjecture quoted from A382125 repeats A382124 by symmetry. The additional vanishing claims for indices 3n+1 and 3n+2 belong to the companion work item.",
+          "source_statement": "The final COMMENTS line of OEIS A382124 conjectures a(n) == A382125(3*n) (mod 3) for every nonnegative n. Frozen README lines 5–13 and 21 give the definitions and domain."
+        },
+        "dependencies": "The target uses Mathlib divisor sums, rational formal power series and integer modular equality. TrureTuring provides the separately cited proof of the same proposition.",
+        "domains": "The exponent summation index is positive, both series have rational coefficients, the coefficient index ranges over all naturals, and congruence is between integers.",
+        "evidence": {
+          "audit_sha256": "6e619c28eac3ceb46bc36757869237e80a6c56443104110d8fd5c073be945770",
+          "owner_pull_request": 1,
+          "proposal_sha256": "520541302b49887d22816325c6e64ac0324252c52345c3155da8baa32c7c2668"
+        },
+        "nonvacuity": "The proposition requires witnesses at every natural index without an integrality premise. The natural-number domain contains zero and arbitrarily large indices.",
+        "preparer": "site-publication-e3db3b3145239790e4387ea2b043021b0d1e0140",
+        "reviewer": "site-review-JYBz6TmKbu_acQXSpNtPqk4XgUujmvitCjRIzET6Qow",
+        "source_sha256": "bda23d8283bc4cbe98f22074375767c8c435ae5ac5b77e2d3b7d5150c9709efc",
+        "target_digest": "92572839aa4e0b90634f049b5c01f1145b5451d94a84dd37f70cfb9ff26d8211"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "e3db3b3145239790e4387ea2b043021b0d1e0140",
         "sha256": "bda23d8283bc4cbe98f22074375767c8c435ae5ac5b77e2d3b7d5150c9709efc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "92572839aa4e0b90634f049b5c01f1145b5451d94a84dd37f70cfb9ff26d8211"
     }
   }

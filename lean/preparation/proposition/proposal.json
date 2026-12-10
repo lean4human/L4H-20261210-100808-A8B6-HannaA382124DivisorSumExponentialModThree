@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\sigma(k)=\\sum_{d\\mid k}d$ be the sum of the positive divisors of $k$.",
+      "id": "divisor-sum",
+      "lean_fragment": "(exp ℚ).subst (mk fun n => ((sigma 1 n : ℚ) * (sigma 1 (2 * n) : ℚ) / 3) / (n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A(x)&=\\exp\\!\\left(\\sum_{k\\ge 1}\\frac{\\sigma(k)\\sigma(2k)}{3k}\\,x^k\\right),\\\\",
+      "id": "series-a382124",
+      "lean_fragment": "noncomputable def hannaA382124Series : PowerSeries ℚ :=\n  (exp ℚ).subst (mk fun n => ((sigma 1 n : ℚ) * (sigma 1 (2 * n) : ℚ) / 3) / (n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B(x)&=\\exp\\!\\left(\\sum_{k\\ge 1}\\frac{\\sigma(k)\\sigma(2k)}{k}\\,x^k\\right).",
+      "id": "series-a382125",
+      "lean_fragment": "noncomputable def hannaA382125Series : PowerSeries ℚ :=\n  (exp ℚ).subst (mk fun n => ((sigma 1 n : ℚ) * (sigma 1 (2 * n) : ℚ)) / (n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 0$, let $a(n)=[x^n]A(x)$ and $b(n)=[x^n]B(x)$ be the terms of OEIS A382124 and A382125, respectively.",
+      "id": "coefficient-indexing",
+      "lean_fragment": "coeff n hannaA382124Series = u ∧ coeff (3 * n) hannaA382125Series = v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $n$ ranges over all nonnegative integers, including $0$. Both exponentials are formal and their exponents have zero coefficient in degree $0$.",
+      "id": "domain-and-formal-substitution",
+      "lean_fragment": "noncomputable def hannaA382124Series : PowerSeries ℚ :=\n  (exp ℚ).subst (mk fun n => ((sigma 1 n : ℚ) * (sigma 1 (2 * n) : ℚ) / 3) / (n : ℚ))\n\n/-- The rational ordinary generating series for OEIS A382125. -/\nnoncomputable def hannaA382125Series : PowerSeries ℚ :=\n  (exp ℚ).subst (mk fun n => ((sigma 1 n : ℚ) * (sigma 1 (2 * n) : ℚ)) / (n : ℚ))\n\n/-- Hanna's coefficient congruence at every nonnegative index. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ u v : ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna conjectured that for every integer $n\\ge 0$, the coefficients $a(n)$ and $b(3n)$ are integers and satisfy\n$$a(n)\\equiv b(3n)\\pmod{3}.$$",
+      "id": "integer-witnesses-and-congruence",
+      "lean_fragment": "  ∀ n : ℕ, ∃ u v : ℤ,\n    coeff n hannaA382124Series = u ∧ coeff (3 * n) hannaA382125Series = v ∧ u ≡ v [ZMOD 3]",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e3db3b3145239790e4387ea2b043021b0d1e0140",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target gives both rational ordinary generating series and formalizes the integer coefficient witnesses and congruence at every natural index.",
+      "credit": "The conjecture is attributed to Paul D. Hanna in OEIS A382124, whose AUTHOR line is dated April 6, 2025. TrureTuring receives credit for the formal solution at the pinned theorem HannaSigmaProductExpModThree.result.",
+      "motivation": "Hanna asks how the coefficients of a divisor-sum exponential compare modulo three with the triple-index coefficients of its cube.",
+      "statement": "Let $\\sigma(k)=\\sum_{d\\mid k}d$ be the sum of the positive divisors of $k$. Define the formal power series $A(x)$ and $B(x)$ in $\\mathbb{Q}[[x]]$ by\n$$\n\\begin{aligned}\nA(x)&=\\exp\\!\\left(\\sum_{k\\ge 1}\\frac{\\sigma(k)\\sigma(2k)}{3k}\\,x^k\\right),\\\\\nB(x)&=\\exp\\!\\left(\\sum_{k\\ge 1}\\frac{\\sigma(k)\\sigma(2k)}{k}\\,x^k\\right).\n\\end{aligned}\n$$\nFor $n\\ge 0$, let $a(n)=[x^n]A(x)$ and $b(n)=[x^n]B(x)$ be the terms of OEIS A382124 and A382125, respectively. Hanna conjectured that for every integer $n\\ge 0$, the coefficients $a(n)$ and $b(3n)$ are integers and satisfy\n$$a(n)\\equiv b(3n)\\pmod{3}.$$",
+      "title": "Hanna’s divisor-sum exponential congruence modulo 3 (OEIS A382124)"
+    },
+    "zh": {
+      "contribution": "Lean 目标定义两个有理系数普通生成级数，并在每个自然数指标上要求两项系数的整数见证及模三同余。",
+      "credit": "猜想归于 OEIS A382124 条目的作者 Paul D. Hanna，条目的 AUTHOR 栏署于 2025 年 4 月 6 日。完整形式化解答归于 TrureTuring 的固定声明 HannaSigmaProductExpModThree.result。",
+      "motivation": "Hanna 询问约数和形式指数级数的每一项，是否与其立方中指标为三倍的项模三同余。",
+      "statement": "设 $\\sigma(k)=\\sum_{d\\mid k}d$ 为 $k$ 的正约数之和。在 $\\mathbb{Q}[[x]]$ 中定义形式幂级数 $A(x)$ 和 $B(x)$。\n$$\n\\begin{aligned}\nA(x)&=\\exp\\!\\left(\\sum_{k\\ge 1}\\frac{\\sigma(k)\\sigma(2k)}{3k}\\,x^k\\right),\\\\\nB(x)&=\\exp\\!\\left(\\sum_{k\\ge 1}\\frac{\\sigma(k)\\sigma(2k)}{k}\\,x^k\\right).\n\\end{aligned}\n$$\n对 $n\\ge 0$，记 $a(n)=[x^n]A(x)$，$b(n)=[x^n]B(x)$，分别为 OEIS A382124 和 A382125 的数列项。Hanna 猜想，对每个非负整数 $n$，系数 $a(n)$ 和 $b(3n)$ 都是整数，并且满足\n$$a(n)\\equiv b(3n)\\pmod{3}.$$",
+      "title": "Hanna 的约数和指数生成式模 3 同余猜想（OEIS A382124）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-100808-A8B6-HannaA382124DivisorSumExponentialModThree",
+  "review_scope": {
+    "boundary_cases": "Both exponents have constant coefficient zero, so both exponential series have constant coefficient one. The index zero is included and gives the two integer witnesses one and one.",
+    "correspondence": {
+      "conclusion": "At each index the proposition supplies integer witnesses for a(n) and b(3n) and states that those integers are congruent modulo three.",
+      "correspondence": "The frozen coefficient equalities identify both rational coefficients with integer casts and then express the source comparison in the same order using integer modular equality at modulus three.",
+      "definitions": "A382124 FORMULA (1) gives the exponential with denominator 3k and the A382125 link title in COMMENTS gives the exponential with denominator k. Lean uses Mathlib sigma 1 and rational formal exponential substitution.",
+      "hypotheses": "The only index restriction is nonnegativity, represented by n : ℕ. The exponent series start in positive degree, with degree zero represented by total rational division at zero.",
+      "reviewer": "site-review-JYBz6TmKbu_acQXSpNtPqk4XgUujmvitCjRIzET6Qow",
+      "scope": "The first conjecture quoted from A382125 repeats A382124 by symmetry. The additional vanishing claims for indices 3n+1 and 3n+2 belong to the companion work item.",
+      "source_statement": "The final COMMENTS line of OEIS A382124 conjectures a(n) == A382125(3*n) (mod 3) for every nonnegative n. Frozen README lines 5–13 and 21 give the definitions and domain."
+    },
+    "dependencies": "The target uses Mathlib divisor sums, rational formal power series and integer modular equality. TrureTuring provides the separately cited proof of the same proposition.",
+    "domains": "The exponent summation index is positive, both series have rational coefficients, the coefficient index ranges over all naturals, and congruence is between integers.",
+    "nonvacuity": "The proposition requires witnesses at every natural index without an integrality premise. The natural-number domain contains zero and arbitrarily large indices.",
+    "preparer": "site-publication-e3db3b3145239790e4387ea2b043021b0d1e0140",
+    "reviewer": "site-review-JYBz6TmKbu_acQXSpNtPqk4XgUujmvitCjRIzET6Qow",
+    "source_sha256": "bda23d8283bc4cbe98f22074375767c8c435ae5ac5b77e2d3b7d5150c9709efc",
+    "target_digest": "92572839aa4e0b90634f049b5c01f1145b5451d94a84dd37f70cfb9ff26d8211"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A382124, COMMENTS, final line. “Conjecture: a(n) == A382125(3*n) (mod 3) for n >= 0.” OFFSET gives 0,3. FORMULA (1) defines A(x), and the A382125 link in COMMENTS gives the generating-function description of B(x).",
+    "path": "README.md",
+    "prior_credit": "TrureTuring formalized the complete congruence, including integer witnesses for the two coefficients at each index, in D5.S3.Arith.Robin.HannaSigmaProductExpModThree.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "e3db3b3145239790e4387ea2b043021b0d1e0140",
+    "sha256": "bda23d8283bc4cbe98f22074375767c8c435ae5ac5b77e2d3b7d5150c9709efc"
+  },
+  "source_digest": "bda23d8283bc4cbe98f22074375767c8c435ae5ac5b77e2d3b7d5150c9709efc",
+  "sources": {
+    "README.md": {
+      "sha256": "bda23d8283bc4cbe98f22074375767c8c435ae5ac5b77e2d3b7d5150c9709efc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries ArithmeticFunction\n\n/-- The rational ordinary generating series for OEIS A382124. -/\nnoncomputable def hannaA382124Series : PowerSeries ℚ :=\n  (exp ℚ).subst (mk fun n => ((sigma 1 n : ℚ) * (sigma 1 (2 * n) : ℚ) / 3) / (n : ℚ))\n\n/-- The rational ordinary generating series for OEIS A382125. -/\nnoncomputable def hannaA382125Series : PowerSeries ℚ :=\n  (exp ℚ).subst (mk fun n => ((sigma 1 n : ℚ) * (sigma 1 (2 * n) : ℚ)) / (n : ℚ))\n\n/-- Hanna's coefficient congruence at every nonnegative index. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ u v : ℤ,\n    coeff n hannaA382124Series = u ∧ coeff (3 * n) hannaA382125Series = v ∧ u ≡ v [ZMOD 3]\n",
+    "state": "preparing",
+    "target_digest": "92572839aa4e0b90634f049b5c01f1145b5451d94a84dd37f70cfb9ff26d8211"
+  },
+  "target_id": "proposition"
+}
