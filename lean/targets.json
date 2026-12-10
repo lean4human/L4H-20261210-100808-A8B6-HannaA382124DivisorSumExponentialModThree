@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-100808-A8B6-HannaA382124DivisorSumExponentialModThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\sigma(k)=\\sum_{d\\mid k}d$ be the sum of the positive divisors of $k$. Define the formal power series $A(x)$ and $B(x)$ in $\\mathbb{Q}[[x]]$ by\n$$\n\\begin{aligned}\nA(x)&=\\exp\\!\\left(\\sum_{k\\ge 1}\\frac{\\sigma(k)\\sigma(2k)}{3k}\\,x^k\\right),\\\\\nB(x)&=\\exp\\!\\left(\\sum_{k\\ge 1}\\frac{\\sigma(k)\\sigma(2k)}{k}\\,x^k\\right).\n\\end{aligned}\n$$\nFor $n\\ge 0$, let $a(n)=[x^n]A(x)$ and $b(n)=[x^n]B(x)$ be the terms of OEIS A382124 and A382125, respectively. Hanna conjectured that for every integer $n\\ge 0$, the coefficients $a(n)$ and $b(3n)$ are integers and satisfy\n$$a(n)\\equiv b(3n)\\pmod{3}.$$",
+          "title": "Hanna’s divisor-sum exponential congruence modulo 3 (OEIS A382124)",
+          "value": "The congruence relates the residue of every coefficient of A382124 to the residue at triple its index in A382125, whose logarithm is three times the logarithm of the first series."
+        },
+        "zh": {
+          "statement": "设 $\\sigma(k)=\\sum_{d\\mid k}d$ 为 $k$ 的正约数之和。在 $\\mathbb{Q}[[x]]$ 中定义形式幂级数 $A(x)$ 和 $B(x)$。\n$$\n\\begin{aligned}\nA(x)&=\\exp\\!\\left(\\sum_{k\\ge 1}\\frac{\\sigma(k)\\sigma(2k)}{3k}\\,x^k\\right),\\\\\nB(x)&=\\exp\\!\\left(\\sum_{k\\ge 1}\\frac{\\sigma(k)\\sigma(2k)}{k}\\,x^k\\right).\n\\end{aligned}\n$$\n对 $n\\ge 0$，记 $a(n)=[x^n]A(x)$，$b(n)=[x^n]B(x)$，分别为 OEIS A382124 和 A382125 的数列项。Hanna 猜想，对每个非负整数 $n$，系数 $a(n)$ 和 $b(3n)$ 都是整数，并且满足\n$$a(n)\\equiv b(3n)\\pmod{3}.$$",
+          "title": "Hanna 的约数和指数生成式模 3 同余猜想（OEIS A382124）",
+          "value": "第二个级数的形式对数是第一个级数的三倍。该猜想把 A382124 的每一项模 3 的余数与 A382125 中指标为其三倍的那一项联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A382124, COMMENTS, final line. “Conjecture: a(n) == A382125(3*n) (mod 3) for n >= 0.” OFFSET gives 0,3. FORMULA (1) defines A(x), and the A382125 link in COMMENTS gives the generating-function description of B(x).",
+        "path": "README.md",
+        "prior_credit": "TrureTuring formalized the complete congruence, including integer witnesses for the two coefficients at each index, in D5.S3.Arith.Robin.HannaSigmaProductExpModThree.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "e3db3b3145239790e4387ea2b043021b0d1e0140",
+        "sha256": "bda23d8283bc4cbe98f22074375767c8c435ae5ac5b77e2d3b7d5150c9709efc"
+      },
+      "state": "preparing",
+      "target_digest": "92572839aa4e0b90634f049b5c01f1145b5451d94a84dd37f70cfb9ff26d8211"
+    }
+  }
 }
